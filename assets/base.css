@@ -154,6 +154,10 @@ img {
   display: flex;
   align-items: center;
   gap: 2rem;
+  flex: 1;
+  justify-content: flex-end;
+  flex-wrap: wrap;
+  min-width: 0;
 }
 
 .header__menu {
@@ -163,6 +167,12 @@ img {
   list-style: none;
   margin: 0;
   padding: 0;
+  align-items: center;
+}
+
+.header__menu li {
+  display: flex;
+  align-items: center;
 }
 
 .header__menu a {
