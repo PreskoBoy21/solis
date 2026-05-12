@@ -1,0 +1,105 @@
+{%- assign current_variant = product.selected_or_first_available_variant -%}
+{%- assign featured_media = product.featured_media | default: product.media.first -%}
+
+<section class="product-main">
+  <div class="page-width product-main__grid">
+    <div class="product-main__media">
+      {%- if featured_media != blank -%}
+        <div class="product-main__featured">
+          {{
+            featured_media
+            | image_url: width: 1400
+            | image_tag:
+              loading: 'eager',
+              widths: '400, 700, 1000, 1400',
+              sizes: '(min-width: 990px) 45vw, 100vw',
+              alt: featured_media.alt | escape
+          }}
+        </div>
+      {%- endif -%}
+      {%- if product.media.size > 1 -%}
+        <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(5rem,1fr));gap:0.5rem;margin-top:0.75rem;">
+          {%- for media in product.media -%}
+            {%- if featured_media == blank or media.id != featured_media.id -%}
+              {{
+                media
+                | image_url: width: 400
+                | image_tag: loading: 'lazy', widths: '100, 200, 400', alt: media.alt | escape, style: 'aspect-ratio:1;object-fit:cover;border:1px solid color-mix(in srgb,var(--color-text) 10%,transparent);'
+              }}
+            {%- endif -%}
+          {%- endfor -%}
+        </div>
+      {%- endif -%}
+    </div>
+
+    <div>
+      <h1 class="product-main__title">{{ product.title }}</h1>
+      <div class="product-main__price">
+        {{ current_variant.price | money }}
+      </div>
+
+      {%- if product.description != blank -%}
+        <div class="product-main__description rte">
+          {{ product.description }}
+        </div>
+      {%- endif -%}
+
+      {% form 'product', product, class: 'product-form' %}
+        {%- unless product.has_only_default_variant -%}
+          <div class="product-form__row">
+            <label for="ProductSelect-{{ section.id }}">Variant</label>
+            <select name="id" id="ProductSelect-{{ section.id }}">
+              {%- for variant in product.variants -%}
+                <option
+                  value="{{ variant.id }}"
+                  {% if variant == current_variant %}selected{% endif %}
+                  {% unless variant.available %}disabled{% endunless %}
+                >
+                  {{ variant.title }} — {{ variant.price | money }}
+                </option>
+              {%- endfor -%}
+            </select>
+          </div>
+        {%- else -%}
+          <input type="hidden" name="id" value="{{ current_variant.id }}">
+        {%- endunless -%}
+
+        <div class="product-form__row">
+          <label for="Quantity-{{ section.id }}">{{ 'products.product.quantity.label' | t }}</label>
+          <input
+            id="Quantity-{{ section.id }}"
+            type="number"
+            name="quantity"
+            value="1"
+            min="1"
+            style="max-width:6rem;padding:0.65rem;font:inherit;border:1px solid color-mix(in srgb,var(--color-text) 20%,transparent);"
+          >
+        </div>
+
+        <button
+          type="submit"
+          name="add"
+          class="button button--dark"
+          {% unless current_variant.available %}disabled{% endunless %}
+        >
+          {%- if current_variant.available -%}
+            {{ 'products.product.add_to_cart' | t }}
+          {%- elsif current_variant == nil -%}
+            {{ 'products.product.unavailable' | t }}
+          {%- else -%}
+            {{ 'products.product.sold_out' | t }}
+          {%- endif -%}
+        </button>
+      {% endform %}
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Product",
+  "tag": "section",
+  "class": "section-main-product",
+  "settings": []
+}
+{% endschema %}

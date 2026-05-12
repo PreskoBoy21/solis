@@ -1,0 +1,79 @@
+<header class="header">
+  <div class="page-width header__inner">
+    <a
+      href="{{ routes.root_url }}"
+      class="header__logo{% if settings.logo == blank %} header__logo--bundled{% endif %}"
+    >
+      {%- if settings.logo != blank -%}
+        <img
+          src="{{ settings.logo | image_url: width: 600 }}"
+          alt="{{ shop.name }}"
+          width="{{ settings.logo_width }}"
+          height="{{ settings.logo_width | divided_by: settings.logo.aspect_ratio | round }}"
+          style="max-width: {{ settings.logo_width }}px;"
+          loading="eager"
+        >
+      {%- else -%}
+        <img
+          src="{{ 'solis-logo.png' | asset_url }}"
+          alt="{{ shop.name }}"
+          class="header__logo-bundled"
+          loading="eager"
+        >
+      {%- endif -%}
+    </a>
+
+    <button
+      type="button"
+      class="header__toggle"
+      data-nav-toggle
+      aria-expanded="false"
+      aria-controls="SiteNav"
+    >
+      {{ 'general.menu.menu' | t }}
+    </button>
+
+    <nav class="header__nav" id="SiteNav" data-nav aria-label="Primary">
+      <form class="header__search" action="{{ routes.search_url }}" method="get" role="search">
+        <label class="visually-hidden" for="HeaderSearch-{{ section.id }}">{{ 'general.search.search' | t }}</label>
+        <input
+          id="HeaderSearch-{{ section.id }}"
+          type="search"
+          name="q"
+          value="{{ search.terms | escape }}"
+          placeholder="{{ 'general.search.search' | t }}"
+        >
+      </form>
+      {%- if section.settings.menu != blank -%}
+        <ul class="header__menu">
+          {%- for link in section.settings.menu.links -%}
+            <li>
+              <a href="{{ link.url }}">{{ link.title }}</a>
+            </li>
+          {%- endfor -%}
+        </ul>
+      {%- endif -%}
+      <a href="{{ routes.cart_url }}" class="header__cart">
+        {{ 'general.cart.view' | t }}
+        {%- if cart.item_count > 0 -%}
+          <span aria-hidden="true"> ({{ cart.item_count }})</span>
+        {%- endif -%}
+      </a>
+    </nav>
+  </div>
+</header>
+
+{% schema %}
+{
+  "name": "Header",
+  "class": "section-header-wrapper",
+  "settings": [
+    {
+      "type": "link_list",
+      "id": "menu",
+      "label": "Menu",
+      "default": "main-menu"
+    }
+  ]
+}
+{% endschema %}

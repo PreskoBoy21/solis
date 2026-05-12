@@ -1,0 +1,24 @@
+{
+  "current": {
+    "color_background": "#F7F5F0",
+    "color_text": "#1A1A1A",
+    "color_accent": "#8B7355",
+    "color_surface": "#FFFFFF",
+    "type_heading_font": "playfair_display_n4",
+    "type_body_font": "work_sans_n4",
+    "logo_width": 120,
+    "show_payment_icons": true
+  },
+  "presets": {
+    "SOLIS": {
+      "color_background": "#F7F5F0",
+      "color_text": "#1A1A1A",
+      "color_accent": "#8B7355",
+      "color_surface": "#FFFFFF",
+      "type_heading_font": "playfair_display_n4",
+      "type_body_font": "work_sans_n4",
+      "logo_width": 120,
+      "show_payment_icons": true
+    }
+  }
+}

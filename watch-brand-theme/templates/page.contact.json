@@ -1,0 +1,12 @@
+{
+  "sections": {
+    "contact": {
+      "type": "contact-form",
+      "settings": {
+        "heading": "",
+        "text": ""
+      }
+    }
+  },
+  "order": ["contact"]
+}

@@ -1,0 +1,67 @@
+<section class="cart-main">
+  <div class="page-width">
+    <h1 class="cart-main__title">{{ 'sections.cart.title' | t }}</h1>
+
+    {%- if cart.item_count == 0 -%}
+      <p style="opacity:0.85;margin-bottom:1.5rem;">{{ 'sections.cart.empty' | t }}</p>
+      <a class="button button--dark" href="{{ routes.all_products_collection_url }}">{{ 'sections.cart.continue_shopping' | t }}</a>
+    {%- else -%}
+      {% form 'cart', cart, class: 'cart__form' %}
+        <table class="cart__table" role="table">
+          <thead>
+            <tr>
+              <th colspan="2">{{ 'sections.cart.title' | t }}</th>
+              <th>{{ 'products.product.quantity.label' | t }}</th>
+              <th>{{ 'sections.cart.subtotal' | t }}</th>
+            </tr>
+          </thead>
+          <tbody>
+            {%- for item in cart.items -%}
+              <tr>
+                <td class="cart__line-media">
+                  {%- if item.image != blank -%}
+                    <a href="{{ item.url }}">
+                      {{ item.image | image_url: width: 180 | image_tag: loading: 'lazy', alt: item.title | escape }}
+                    </a>
+                  {%- endif -%}
+                </td>
+                <td>
+                  <a href="{{ item.url }}">{{ item.product.title }}</a>
+                  {%- unless item.product.has_only_default_variant -%}
+                    <div style="font-size:0.85rem;opacity:0.75;">{{ item.variant.title }}</div>
+                  {%- endunless -%}
+                  <a href="{{ item.url_to_remove }}" style="font-size:0.8rem;display:inline-block;margin-top:0.35rem;">{{ 'sections.cart.remove' | t }}</a>
+                </td>
+                <td class="cart__qty">
+                  <input type="number" name="updates[]" value="{{ item.quantity }}" min="0" aria-label="{{ 'products.product.quantity.label' | t }}">
+                </td>
+                <td>{{ item.final_line_price | money }}</td>
+              </tr>
+            {%- endfor -%}
+          </tbody>
+        </table>
+
+        <div class="cart__footer">
+          <p class="cart__note">
+            {{ 'sections.cart.subtotal' | t }}: <strong>{{ cart.total_price | money }}</strong>
+          </p>
+          <div style="display:flex;flex-wrap:wrap;gap:0.75rem;">
+            <button type="submit" class="button button--outline" name="update" style="border-color:color-mix(in srgb,var(--color-text) 35%,transparent);color:var(--color-text);">
+              Update cart
+            </button>
+            <button type="submit" class="button button--dark" name="checkout">{{ 'sections.cart.checkout' | t }}</button>
+          </div>
+        </div>
+      {% endform %}
+    {%- endif -%}
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Cart",
+  "tag": "section",
+  "class": "section-main-cart",
+  "settings": []
+}
+{% endschema %}

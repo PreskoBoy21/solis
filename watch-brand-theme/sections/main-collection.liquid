@@ -1,0 +1,29 @@
+<section class="collection-main">
+  <div class="page-width">
+    <h1 class="collection-main__title">{{ collection.title }}</h1>
+    {%- if collection.description != blank -%}
+      <div class="collection-main__desc rte">{{ collection.description }}</div>
+    {%- endif -%}
+
+    {%- if collection.products_count > 0 -%}
+      <ul class="product-grid">
+        {%- for product in collection.products -%}
+          <li>
+            {% render 'product-card', product: product %}
+          </li>
+        {%- endfor -%}
+      </ul>
+    {%- else -%}
+      <p style="text-align:center;opacity:0.75;">No products in this collection yet.</p>
+    {%- endif -%}
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Collection",
+  "tag": "section",
+  "class": "section-main-collection",
+  "settings": []
+}
+{% endschema %}

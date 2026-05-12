@@ -1,0 +1,78 @@
+<section class="contact-section">
+  <div class="page-width contact-grid">
+    <div>
+      {%- if section.settings.heading != blank -%}
+        <h1 class="page-main__title" style="margin-bottom:1rem;">{{ section.settings.heading }}</h1>
+      {%- else -%}
+        <h1 class="page-main__title" style="margin-bottom:1rem;">{{ page.title }}</h1>
+      {%- endif -%}
+      {%- if section.settings.text != blank -%}
+        <p style="opacity:0.88;max-width:28rem;">{{ section.settings.text }}</p>
+      {%- endif -%}
+    </div>
+
+    <div>
+      {% form 'contact', class: 'contact-form' %}
+        {%- if form.posted_successfully? -%}
+          <p role="status" style="padding:1rem;border:1px solid color-mix(in srgb,var(--color-accent) 40%,transparent);margin-bottom:1.5rem;">
+            {{ 'templates.contact.form.post_success' | t }}
+          </p>
+        {%- endif -%}
+
+        {{ form.errors | default_errors }}
+
+        <div class="field">
+          <label for="ContactFormName">{{ 'templates.contact.form.name' | t }}</label>
+          <input type="text" id="ContactFormName" name="contact[name]" value="{% if form.name %}{{ form.name }}{% endif %}" autocomplete="name">
+        </div>
+        <div class="field">
+          <label for="ContactFormEmail">{{ 'templates.contact.form.email' | t }} <span aria-hidden="true">*</span></label>
+          <input
+            type="email"
+            id="ContactFormEmail"
+            name="contact[email]"
+            value="{% if form.email %}{{ form.email }}{% endif %}"
+            spellcheck="false"
+            autocomplete="email"
+            required
+          >
+        </div>
+        <div class="field">
+          <label for="ContactFormPhone">{{ 'templates.contact.form.phone' | t }}</label>
+          <input type="tel" id="ContactFormPhone" name="contact[phone]" value="{% if form.phone %}{{ form.phone }}{% endif %}" autocomplete="tel">
+        </div>
+        <div class="field">
+          <label for="ContactFormMessage">{{ 'templates.contact.form.comment' | t }}</label>
+          <textarea id="ContactFormMessage" name="contact[body]" required>{% if form.body %}{{ form.body }}{% endif %}</textarea>
+        </div>
+        <button type="submit" class="button button--dark">{{ 'templates.contact.form.send' | t }}</button>
+      {% endform %}
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Contact form",
+  "tag": "section",
+  "settings": [
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Heading",
+      "default": "Write to us"
+    },
+    {
+      "type": "textarea",
+      "id": "text",
+      "label": "Intro text",
+      "default": "Questions about sizing, shipping, or a collaboration—send a note and we will respond shortly."
+    }
+  ],
+  "presets": [
+    {
+      "name": "Contact form"
+    }
+  ]
+}
+{% endschema %}
